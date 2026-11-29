@@ -10,7 +10,7 @@
 //   SUPABASE_SERVICE_ROLE  (노출 금지)
 
 // 허용된 작품 번호(화이트리스트). 화면의 작품과 일치해야 함.
-const ALLOWED_ITEMS = ["photo-night", "animation-short", "poster"];
+const ALLOWED_ITEMS = ["photo-night", "animation-short", "poster", "piano-game"];
 const PAGE = 1000;
 const SCAN_CAP = 100000;
 
