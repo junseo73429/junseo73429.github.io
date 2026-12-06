@@ -84,6 +84,7 @@ section{margin-top:64px;scroll-margin-top:80px}
 .cheer-btn:disabled{opacity:.5;cursor:not-allowed}
 .cheer-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:var(--sub);font-size:.88rem}
 #cheer-status{min-height:1.2em;font-size:.92rem}
+kbd{display:inline-block;background:var(--card);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font-size:.82rem;font-family:inherit;color:var(--text)}
 
 footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-size:.85rem;padding:28px}
 
@@ -227,25 +228,46 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
     </div>
   </section>
 
-  <!-- CHEER BOARD -->
+  <!-- CHEER BOARD (프로젝트 상세 카드) -->
   <section id="cheer">
     <div class="sec-head"><h2>작품 응원 보드</h2><span class="en">Cheer</span></div>
-    <p style="color:var(--sub);margin-bottom:18px">마음에 드는 작품에 응원을 눌러주세요. 숫자는 누적 응원 횟수입니다 (중복 참여 가능). 응원은 서버에 저장되어 다른 기기에서도 같은 집계가 보입니다.</p>
-    <div class="grid" style="grid-template-columns:1fr">
-      <div class="card cheer-item">
-        <div class="emoji">🎹</div>
-        <div class="body">
-          <h3>건반 타이밍 피아노 게임 <a href="/piano.html" style="font-size:.85rem;margin-left:6px">▶ 플레이</a></h3>
-          <p>직접 만든 리듬 게임. 내려오는 블록이 선에 닿을 때 건반을 눌러 연주해요!</p>
-          <div class="bar"><i id="bar-piano-game"></i></div>
-        </div>
-        <span class="count" id="count-piano-game">—</span>
-        <button type="button" class="cheer-btn" data-item="piano-game">응원하기</button>
+    <div class="card" style="padding:26px">
+      <h2 style="font-size:1.5rem;margin-bottom:6px">건반 타이밍 피아노 게임</h2>
+      <p style="display:flex;align-items:center;gap:8px;color:var(--sub);margin-bottom:14px">
+        <span style="width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block"></span>
+        완성, 계속 다듬는 중
+      </p>
+      <p style="color:var(--text);margin-bottom:18px;line-height:1.7">
+        악보에 맞춰 내려오는 블록이 판정선에 닿는 순간, 같은 음의 건반을 눌러 연주하는 브라우저 리듬 게임입니다.
+        HTML 파일 하나에 캔버스 그리기, 곡 선택과 자유 연주, 완벽·좋아요·놓침 판정과 콤보·등급을 담았고,
+        Web Audio로 실제 피아노 음을 냅니다.
+      </p>
+
+      <div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px">
+        <b style="color:var(--accent)">조작 방법</b>
+        <ul style="list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:8px;font-size:.95rem">
+          <li>💻 <b>PC</b>: 키보드 <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> 로 도·레·미·파·솔·라·시 연주</li>
+          <li>📱 <b>모바일</b>: 화면 아래 건반을 터치해서 연주</li>
+          <li>🏁 <b>규칙</b>: 블록이 판정선에 닿을 때 누르면 점수, 타이밍이 정확할수록 '완벽'. 연속으로 맞히면 콤보가 쌓이고 완주하면 S~C 등급이 나옵니다.</li>
+        </ul>
       </div>
-    </div>
-    <div class="cheer-foot">
-      <span id="cheer-status" role="status" aria-live="polite"></span>
-      <span>총 응원 <b id="cheer-total">—</b></span>
+
+      <div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:18px;font-size:.95rem">
+        <b style="color:var(--accent)">배운 점</b> 설치 없이 링크 하나로 공유하려면 Netlify처럼 공개된 주소에 올려야 한다는 것, 그리고 브라우저만으로도 소리와 타이밍 판정이 되는 게임을 만들 수 있다는 것.
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <a href="/piano.html" class="btn primary" style="text-decoration:none">🎮 게임 해 보기</a>
+        <a href="https://github.com/junseo73429/junseo73429.github.io/blob/main/piano.html" target="_blank" rel="noopener" class="btn ghost" style="text-decoration:none">코드 보기</a>
+        <span style="flex:1"></span>
+        <span style="color:var(--sub);font-size:.9rem">응원 <b id="count-piano-game">—</b></span>
+        <button type="button" class="cheer-btn btn primary" data-item="piano-game" style="border-radius:999px">🏀 응원하기</button>
+      </div>
+      <div class="bar" style="margin-top:14px"><i id="bar-piano-game"></i></div>
+      <div class="cheer-foot">
+        <span id="cheer-status" role="status" aria-live="polite"></span>
+        <span>총 응원 <b id="cheer-total">—</b></span>
+      </div>
     </div>
   </section>
 
