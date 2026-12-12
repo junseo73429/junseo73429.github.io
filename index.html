@@ -128,10 +128,9 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
   </div>
 
   <!-- STATS -->
-  <div class="stats">
-    <div class="stat"><div class="num">2+</div><div class="lbl">전공 분야</div></div>
-    <div class="stat"><div class="num">5</div><div class="lbl">관심 역량</div></div>
-    <div class="stat"><div class="num">3</div><div class="lbl">진행 작품</div></div>
+  <div class="stats" style="grid-template-columns:repeat(3,1fr)">
+    <div class="stat"><div class="num">6</div><div class="lbl">관심 역량</div></div>
+    <div class="stat"><div class="num">1</div><div class="lbl">공개한 웹 게임</div></div>
     <div class="stat"><div class="num" id="stat-cheers">—</div><div class="lbl">받은 응원</div></div>
   </div>
 
@@ -211,19 +210,19 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
     <div class="sec-head"><h2>나의 여정</h2><span class="en">Journey</span></div>
     <div class="timeline">
       <div class="tl-item">
-        <div class="when">2026 · 가을</div>
+        <div class="when">2026.03</div>
+        <h4>경영정보학부 입학 · 전공 학습 시작</h4>
+        <p>경영·정보시스템·데이터 분석을 아우르며, 배운 개념을 작은 프로젝트로 연결하는 연습을 이어가고 있습니다.</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">2026.11</div>
         <h4>웹 서비스 실습 프로젝트</h4>
         <p>Netlify · Supabase를 활용해 방문자 응원을 서버에 저장하고 다시 보여주는 기능을 직접 구현했습니다. (이 페이지의 응원 보드)</p>
       </div>
       <div class="tl-item">
-        <div class="when">진행 중</div>
-        <h4>경영정보학부 전공 학습</h4>
-        <p>경영·정보시스템·데이터 분석을 아우르며, 배운 개념을 작은 프로젝트로 연결하는 연습을 하고 있습니다.</p>
-      </div>
-      <div class="tl-item">
-        <div class="when">앞으로</div>
-        <h4>데이터 기반 기획자로 성장</h4>
-        <p>분석과 기술, 비즈니스 이해를 함께 갖춘 사람으로 나아가는 것이 목표입니다.</p>
+        <div class="when">2026.11</div>
+        <h4>건반 타이밍 피아노 게임 공개</h4>
+        <p>직접 만든 웹 리듬 게임을 홈페이지에 올리고 공개 주소로 배포했습니다.</p>
       </div>
     </div>
   </section>
@@ -258,7 +257,7 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
 
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
         <a href="/piano.html" class="btn primary" style="text-decoration:none">🎮 게임 해 보기</a>
-        <a href="https://github.com/junseo73429/junseo73429.github.io/blob/main/piano.html" target="_blank" rel="noopener" class="btn ghost" style="text-decoration:none">코드 보기</a>
+        <a href="https://github.com/junseo73429/junseo73429.github.io/blob/main/piano.html" target="_blank" rel="noopener" class="btn ghost" style="text-decoration:none">코드 보기 (GitHub)</a>
         <span style="flex:1"></span>
         <span style="color:var(--sub);font-size:.9rem">응원 <b id="count-piano-game">—</b></span>
         <button type="button" class="cheer-btn btn primary" data-item="piano-game" style="border-radius:999px">🎵 응원하기</button>
