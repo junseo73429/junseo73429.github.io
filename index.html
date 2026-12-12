@@ -140,15 +140,14 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
     <div class="grid c2">
       <div class="card">
         <h3>👋 박준서입니다</h3>
-        <p>국민대학교 경영정보학부 1학년입니다. 경영학과 IT를 함께 배우며, 수업에서 배운 개념을 <b>실제로 동작하는 웹 서비스로 만들어 보는 것</b>에 관심이 많습니다. 최근에는 방문자가 작품에 응원을 남기면 그 기록이 서버에 저장되는 기능을 직접 만들었습니다.</p>
+        <p>국민대학교 경영정보학부 1학년입니다. 경영학과 IT를 함께 배우며, 수업에서 배운 개념을 <b>실제로 동작하는 웹 서비스로 만들어 보는 것</b>에 관심이 많습니다.</p>
       </div>
       <div class="card">
-        <h3>🛠️ 최근에 만든 것</h3>
-        <p>이 홈페이지의 <b>작품 응원 보드</b>를 직접 구현했습니다. 방문자가 버튼을 누르면 Netlify 서버 함수가 입력을 검사하고 Supabase 데이터베이스에 저장한 뒤, 집계를 다시 불러와 보여줍니다. 다른 기기에서 열어도 같은 응원 수가 보입니다.</p>
+        <h3>🛠️ 직접 만든 것</h3>
+        <p>직접 만든 두 가지를 이 페이지에 올려두었습니다. 자세한 과정은 아래 <a href="#cheer">작품 응원 보드</a> 섹션에 있습니다.</p>
         <ul>
-          <li>프런트엔드: HTML · CSS · JavaScript</li>
-          <li>서버: Netlify Functions</li>
-          <li>데이터: Supabase (Postgres)</li>
+          <li>작품 응원 보드 (서버 저장형)</li>
+          <li>건반 타이밍 피아노 게임</li>
         </ul>
       </div>
       <div class="card">
@@ -173,21 +172,14 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
   <!-- STUDY -->
   <section id="study">
     <div class="sec-head"><h2>학업</h2><span class="en">Study</span></div>
-    <div class="grid c3">
+    <div class="grid c2">
       <div class="card">
-        <h3>💼 경영</h3>
-        <p>비즈니스의 기본 원리를 학습합니다.</p>
-        <ul><li>조직과 전략</li><li>마케팅</li><li>회계·재무</li></ul>
+        <h3>📘 경영정보학원론</h3>
+        <p>경영과 정보기술이 만나는 지점을 개괄하는 전공 기초 과목. 정보시스템이 비즈니스 의사결정에 어떻게 쓰이는지 배웠습니다.</p>
       </div>
       <div class="card">
-        <h3>🗄️ 정보시스템</h3>
-        <p>정보기술의 활용을 배웁니다.</p>
-        <ul><li>데이터베이스</li><li>시스템 분석·설계</li><li>웹·서버 기초</li></ul>
-      </div>
-      <div class="card">
-        <h3>📊 데이터 분석</h3>
-        <p>데이터에서 인사이트를 도출합니다.</p>
-        <ul><li>데이터 수집·정제</li><li>시각화</li><li>지표 해석</li></ul>
+        <h3>🤖 비즈니스 AI 실무</h3>
+        <p>AI·데이터 도구를 실제 업무 맥락에서 다뤄 보는 과목. 이 홈페이지와 응원 보드·피아노 게임도 수업에서 배운 것을 직접 만들어 본 결과물입니다.</p>
       </div>
     </div>
   </section>
@@ -195,13 +187,13 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
   <!-- SKILLS -->
   <section id="skills">
     <div class="sec-head"><h2>관심 역량</h2><span class="en">Skills</span></div>
-    <div class="chips">
-      <span>📈 데이터 분석</span>
-      <span>🧭 IT 기획</span>
-      <span>🌐 웹 개발</span>
-      <span>🔍 비즈니스 인텔리전스</span>
-      <span>🗂️ 프로젝트 관리</span>
-      <span>🤝 협업 · 커뮤니케이션</span>
+    <div class="grid c2">
+      <div class="card"><h3>🌐 웹 개발</h3><p>HTML·CSS·JS로 응원 보드와 피아노 게임을 직접 제작하고 배포</p></div>
+      <div class="card"><h3>🗄️ 데이터베이스</h3><p>Supabase(Postgres)에 테이블 설계 + RLS로 접근 제어 적용</p></div>
+      <div class="card"><h3>⚙️ 서버리스 백엔드</h3><p>Netlify Functions로 입력 검증·저장·집계 API 구현</p></div>
+      <div class="card"><h3>🚀 배포 · 운영</h3><p>GitHub → Netlify 자동 배포, CORS·DB 일시정지 등 실제 장애 해결</p></div>
+      <div class="card"><h3>📈 데이터 분석(학습 중)</h3><p>데이터 수집·정제와 지표 해석의 기초를 전공에서 학습 중</p></div>
+      <div class="card"><h3>🤝 협업</h3><p>팀 프로젝트에서 역할·Sprint 계획을 나눠 진행</p></div>
     </div>
   </section>
 
@@ -234,12 +226,12 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
       <h2 style="font-size:1.5rem;margin-bottom:6px">건반 타이밍 피아노 게임</h2>
       <p style="display:flex;align-items:center;gap:8px;color:var(--sub);margin-bottom:14px">
         <span style="width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block"></span>
-        완성, 계속 다듬는 중
+        v1 완성 · 곡 추가 예정 (현재 2곡)
       </p>
-      <p style="color:var(--text);margin-bottom:18px;line-height:1.7">
-        악보에 맞춰 내려오는 블록이 판정선에 닿는 순간, 같은 음의 건반을 눌러 연주하는 브라우저 리듬 게임입니다.
-        HTML 파일 하나에 캔버스 그리기, 곡 선택과 자유 연주, 완벽·좋아요·놓침 판정과 콤보·등급을 담았고,
-        Web Audio로 실제 피아노 음을 냅니다.
+      <p style="color:var(--text);margin-bottom:16px;line-height:1.7">
+        <b>왜 만들었나:</b> 피아노 치는 취미를, 보는 사람도 직접 눌러볼 수 있는 형태로 옮기고 싶었습니다.
+        그래서 악보에 맞춰 내려오는 블록이 판정선에 닿는 순간 같은 음의 건반을 누르는 브라우저 리듬 게임을 만들었습니다.
+        HTML 파일 하나에 캔버스 렌더링·곡 선택·자유 연주·판정·콤보·등급을 담았고, Web Audio로 실제 음을 냅니다.
       </p>
 
       <div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px">
@@ -251,8 +243,29 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
         </ul>
       </div>
 
+      <div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px;font-size:.95rem">
+        <b style="color:var(--accent)">응원 기능 구조</b>
+        <p style="margin:10px 0 0;font-family:ui-monospace,monospace;font-size:.88rem;line-height:1.8;color:var(--sub)">
+          브라우저(이 페이지)<br>
+          &nbsp;&nbsp;↓ 응원 클릭 / 집계 요청<br>
+          Netlify Functions (입력 검증 · 허용 작품 확인)<br>
+          &nbsp;&nbsp;↓<br>
+          Supabase · Postgres (reactions 테이블, RLS로 직접 쓰기 차단)
+        </p>
+      </div>
+
+      <div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px;font-size:.95rem">
+        <b style="color:var(--accent)">겪은 문제와 해결</b>
+        <ul style="margin:10px 0 0;padding-left:18px;line-height:1.7">
+          <li><b>타이밍 판정</b>: 어느 정도 어긋나야 '완벽/좋아요/놓침'인지 기준이 필요했음 → 판정선 도달 시각과의 차이로 임계값(완벽 ±0.09초)을 두어 구분.</li>
+          <li><b>소리</b>: 음원 파일 없이 소리를 내야 했음 → Web Audio 오실레이터로 음 높이(주파수)를 직접 만들어 재생.</li>
+          <li><b>CORS</b>: 응원 저장 시 브라우저가 막음 → 서버 함수가 preflight(OPTIONS)에 200을 주도록 처리.</li>
+          <li><b>DB 일시정지</b>: Supabase 무료 프로젝트가 멈춰 502 발생 → 프로젝트를 Resume하여 복구.</li>
+        </ul>
+      </div>
+
       <div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:18px;font-size:.95rem">
-        <b style="color:var(--accent)">배운 점</b> 설치 없이 링크 하나로 공유하려면 Netlify처럼 공개된 주소에 올려야 한다는 것, 그리고 브라우저만으로도 소리와 타이밍 판정이 되는 게임을 만들 수 있다는 것.
+        <b style="color:var(--accent)">배운 점</b> 프레임워크 없이도 캔버스·Web Audio·requestAnimationFrame만으로 소리와 타이밍이 맞는 게임이 된다는 것, 그리고 브라우저→서버 함수→DB로 요청이 흐르면서 CORS·배포·DB 상태 같은 "연결 지점"에서 문제가 생긴다는 것을 직접 겪으며 배웠습니다.
       </div>
 
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
