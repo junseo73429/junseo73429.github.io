@@ -83,7 +83,7 @@ section{margin-top:64px;scroll-margin-top:80px}
 .cheer-btn{padding:10px 18px;border:none;border-radius:10px;background:var(--accent);color:#fff;font-weight:700;cursor:pointer;flex-shrink:0}
 .cheer-btn:disabled{opacity:.5;cursor:not-allowed}
 .cheer-foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:var(--sub);font-size:.88rem}
-#cheer-status{min-height:1.2em;font-size:.92rem}
+.cheer-status{min-height:1.2em;font-size:.92rem}
 kbd{display:inline-block;background:var(--card);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 7px;font-size:.82rem;font-family:inherit;color:var(--text)}
 
 footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-size:.85rem;padding:28px}
@@ -317,7 +317,7 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
       </div>
       <div class="bar" style="margin-top:14px"><i id="bar-piano-game"></i></div>
       <div class="cheer-foot">
-        <span id="cheer-status" role="status" aria-live="polite"></span>
+        <span class="cheer-status" data-for="piano-game" role="status" aria-live="polite"></span>
         <span>총 응원 <b id="cheer-total">—</b></span>
       </div>
     </div>
@@ -355,6 +355,9 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
         <button type="button" class="cheer-btn btn primary" data-item="ear-game" style="border-radius:999px">🎵 응원하기</button>
       </div>
       <div class="bar" style="margin-top:14px"><i id="bar-ear-game"></i></div>
+      <div class="cheer-foot">
+        <span class="cheer-status" data-for="ear-game" role="status" aria-live="polite"></span>
+      </div>
     </div>
   </section>
 
@@ -398,10 +401,21 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
 
 <script>
 (function(){
-  const statusEl = document.getElementById("cheer-status");
   const totalEl = document.getElementById("cheer-total");
   const statEl = document.getElementById("stat-cheers");
-  function setStatus(color, msg){ statusEl.style.color = color; statusEl.textContent = msg; }
+  // 작품별 상태 메시지 요소(없으면 첫 번째를 기본으로 사용)
+  function statusElFor(itemId){
+    return document.querySelector('.cheer-status[data-for="' + itemId + '"]')
+        || document.querySelector('.cheer-status');
+  }
+  function setStatus(itemId, color, msg){
+    const el = statusElFor(itemId);
+    if (!el) return;
+    el.style.color = color; el.textContent = msg;
+  }
+  function clearAllStatus(){
+    document.querySelectorAll('.cheer-status').forEach(function(el){ el.textContent = ""; });
+  }
 
   function render(counts){
     const vals = Object.values(counts);
@@ -423,19 +437,19 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
     try{
       const res = await fetch("/api/cheer");
       const data = await res.json().catch(function(){return {};});
-      if(!res.ok || !data.ok){ setStatus("#ff6b6b", "집계를 불러오지 못했습니다: " + (data.error||res.status)); return; }
-      render(data.counts); setStatus("", "");
-    }catch(e){ setStatus("#ff6b6b", "네트워크 오류로 집계를 불러오지 못했습니다."); }
+      if(!res.ok || !data.ok){ setStatus(null, "#ff6b6b", "집계를 불러오지 못했습니다: " + (data.error||res.status)); return; }
+      render(data.counts); clearAllStatus();
+    }catch(e){ setStatus(null, "#ff6b6b", "네트워크 오류로 집계를 불러오지 못했습니다."); }
   }
 
   async function cheer(itemId, btn){
-    btn.disabled = true; setStatus("#c7922b", "응원을 저장하는 중…");
+    btn.disabled = true; setStatus(itemId, "#c7922b", "응원을 저장하는 중…");
     try{
       const res = await fetch("/api/cheer", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ item_id: itemId }) });
       const data = await res.json().catch(function(){return {};});
-      if(!res.ok || !data.ok){ setStatus("#ff6b6b", "저장 실패: " + (data.error||res.status)); return; }
-      render(data.counts); setStatus("#2e9e63", "응원이 저장되었습니다. 감사합니다!");
-    }catch(e){ setStatus("#ff6b6b", "네트워크 오류로 저장하지 못했습니다."); }
+      if(!res.ok || !data.ok){ setStatus(itemId, "#ff6b6b", "저장 실패: " + (data.error||res.status)); return; }
+      render(data.counts); setStatus(itemId, "#2e9e63", "응원이 저장되었습니다. 감사합니다!");
+    }catch(e){ setStatus(itemId, "#ff6b6b", "네트워크 오류로 저장하지 못했습니다."); }
     finally{ btn.disabled = false; }
   }
 
