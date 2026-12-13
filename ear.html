@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>피아노 음 맞히기</title>
+<meta name="claude:search" content="피아노 음을 듣고 건반에서 같은 음을 누르는 청음 게임. 흰 건반만 쓰는 쉬움과 검은 건반까지 쓰는 어려움이 있고, 한 판은 10문제. 절대음감 연습, 계이름 맞히기.">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9eef0;--ink:#17232b;--card:#fff;--felt:#8e1f3a;--brass:#9a7a2c;--ok:#23845a;--no:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12191e;--ink:#e6edf0;--card:#1d272e;--felt:#a52c49;--brass:#d5b25a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#12191e;--ink:#e6edf0;--card:#1d272e;--felt:#a52c49;--brass:#d5b25a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Gowun Dodum',sans-serif;text-align:center}
+main{max-width:640px;margin:auto;padding:24px 14px}
+h1{font-family:'Gowun Batang',serif;margin:0 0 6px;font-size:2rem}
+button{font:inherit;cursor:pointer;color:var(--ink);background:var(--card);border:1px solid var(--brass);border-radius:6px;padding:10px 16px}
+button:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+[aria-pressed="true"],.main{background:var(--felt);border-color:var(--felt);color:#fff}
+#msg{min-height:3em;font-size:1.2rem;line-height:1.5}
+#piano{position:relative;display:flex;height:210px;border-top:12px solid var(--felt);background:#111}
+.w,.b{padding:0 0 8px;display:flex;align-items:flex-end;justify-content:center;border:1px solid #222;border-radius:0 0 6px 6px}
+.w{flex:1;background:#fdfcf8;color:#222}
+.b{position:absolute;top:0;width:8%;height:62%;background:#181c20;color:#fff;font-size:.7rem;z-index:1}
+#piano button.ok{background:var(--ok);color:#fff}
+#piano button.no{background:var(--no);color:#fff}
+#piano button:disabled{cursor:default}
+.home{margin-top:20px}
+.home a{color:var(--brass)}
+</style>
+</head>
+<body>
+<main>
+<h1>피아노 음 맞히기</h1>
+<div>소리를 듣고 같은 음의 건반을 누르세요.</div>
+<div class="row"><button id="easy" aria-pressed="true">쉬움 (흰 건반)</button><button id="hard" aria-pressed="false">어려움 (전체)</button></div>
+<div id="stat"></div>
+<div class="row"><button id="play" class="main">게임 시작</button><button id="ref">기준음 도 듣기</button></div>
+<div id="msg" aria-live="polite"></div>
+<div id="piano"></div>
+<p>키보드: 흰 건반 A S D F G H J K, 검은 건반 W E T Y U, 다시 듣기 스페이스</p>
+<p class="home"><a href="/">← 홈으로</a> · <a href="/piano.html">건반 타이밍 게임</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const names=['도','도♯','레','레♯','미','파','파♯','솔','솔♯','라','라♯','시','높은 도'];
+const codes=['KeyA','KeyW','KeyS','KeyE','KeyD','KeyF','KeyT','KeyG','KeyY','KeyH','KeyU','KeyJ','KeyK'];
+const black=[1,3,6,8,10];
+let ac,hard=false,target=null,q=0,score=0,locked=true,timer,best={};
+try{best=JSON.parse(localStorage.getItem('pianoBest'))||{}}catch(e){}
+
+function sound(n){
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  ac.resume();
+  const t=ac.currentTime,f=261.63*2**(n/12);
+  [[1,.35],[2,.12],[3,.05],[4,.02]].forEach(([h,v])=>{
+    const o=ac.createOscillator(),g=ac.createGain();
+    o.frequency.value=f*h;
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(v,t+.01);
+    g.gain.exponentialRampToValueAtTime(.001,t+1.4/Math.sqrt(h));
+    o.connect(g).connect(ac.destination);
+    o.start(t);o.stop(t+1.5);
+  });
+}
+const keys=[];
+let whites=0;
+names.forEach((name,i)=>{
+  const k=document.createElement('button'),isB=black.includes(i);
+  k.className=isB?'b':'w';
+  k.textContent=name.replace('높은 ','높은\u00a0');
+  if(isB)k.style.left=(whites*12.5-4)+'%';else whites++;
+  k.onclick=()=>press(i);
+  $('piano').appendChild(k);keys.push(k);
+});
+function stat(){
+  $('stat').textContent=`문제 ${q}/10, 점수 ${score}, 최고 기록 ${best[hard?'h':'e']||0}`;
+}
+function next(){
+  if(q===10){
+    const m=hard?'h':'e';
+    best[m]=Math.max(best[m]||0,score);
+    try{localStorage.setItem('pianoBest',JSON.stringify(best))}catch(e){}
+    $('msg').textContent=`끝! 10문제 중 ${score}문제를 맞혔어요.`;
+    $('play').textContent='다시 시작';target=null;stat();return;
+  }
+  keys.forEach(k=>k.classList.remove('ok','no'));
+  const pool=names.map((_,i)=>i).filter(i=>(hard||!black.includes(i))&&i!==target);
+  target=pool[Math.floor(Math.random()*pool.length)];
+  q++;locked=false;
+  $('msg').textContent='어떤 음일까요?';
+  $('play').textContent='다시 듣기';
+  stat();sound(target);
+}
+function press(i){
+  sound(i);
+  if(locked||target===null)return;
+  locked=true;
+  keys[target].classList.add('ok');
+  if(i===target){score++;$('msg').textContent=`정답! ${names[i]}`;}
+  else{keys[i].classList.add('no');$('msg').textContent=`아쉬워요. 정답은 ${names[target]}, 누른 음은 ${names[i]}`;}
+  stat();
+  timer=setTimeout(next,1800);
+}
+function reset(){
+  clearTimeout(timer);target=null;q=0;score=0;locked=true;
+  keys.forEach(k=>k.classList.remove('ok','no'));
+  $('msg').textContent='';$('play').textContent='게임 시작';stat();
+}
+$('play').onclick=()=>{
+  if(target===null){reset();next()}else sound(target);
+};
+$('ref').onclick=()=>sound(0);
+[['easy',false],['hard',true]].forEach(([id,v])=>$(id).onclick=()=>{
+  hard=v;
+  $('easy').setAttribute('aria-pressed',!v);$('hard').setAttribute('aria-pressed',v);
+  reset();
+});
+addEventListener('keydown',e=>{
+  if(e.repeat||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.code==='Space'){e.preventDefault();$('play').click();return}
+  const i=codes.indexOf(e.code);
+  if(i>=0)press(i);
+});
+stat();
+</script>
+</body>
+</html>

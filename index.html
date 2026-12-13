@@ -131,7 +131,7 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
   <!-- STATS -->
   <div class="stats" style="grid-template-columns:repeat(3,1fr)">
     <div class="stat"><div class="num">6</div><div class="lbl">관심 역량</div></div>
-    <div class="stat"><div class="num">1</div><div class="lbl">공개한 웹 게임</div></div>
+    <div class="stat"><div class="num">2</div><div class="lbl">공개한 웹 게임</div></div>
     <div class="stat"><div class="num" id="stat-cheers">—</div><div class="lbl">받은 응원</div></div>
   </div>
 
@@ -161,7 +161,7 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
       </div>
       <div class="card">
         <h3>🎹 취미</h3>
-        <p>취미는 <b>피아노 치기</b>입니다. 좋아하는 곡을 연습하며 쉬어가고, 그 관심을 살려 이 홈페이지에 직접 만든 <a href="/piano.html">피아노 타일 게임</a>도 올려두었습니다.</p>
+        <p>취미는 <b>피아노 치기</b>입니다. 좋아하는 곡을 연습하며 쉬어가고, 그 관심을 살려 이 홈페이지에 직접 만든 <a href="/piano.html">피아노 타일 게임</a>과 <a href="/ear.html">피아노 음 맞히기(청음) 게임</a>을 올려두었습니다.</p>
       </div>
       <div class="card">
         <h3>🎯 지향점</h3>
@@ -222,6 +222,11 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
         <div class="when">2026.11</div>
         <h4>건반 타이밍 피아노 게임 공개</h4>
         <p>직접 만든 웹 리듬 게임을 홈페이지에 올리고 공개 주소로 배포했습니다.</p>
+      </div>
+      <div class="tl-item">
+        <div class="when">2026.12</div>
+        <h4>피아노 음 맞히기(청음) 게임 공개</h4>
+        <p>소리를 듣고 같은 음의 건반을 누르는 청음 게임을 만들어 홈페이지에 추가했습니다.</p>
       </div>
     </div>
   </section>
@@ -314,6 +319,37 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
       <div class="cheer-foot">
         <span id="cheer-status" role="status" aria-live="polite"></span>
         <span>총 응원 <b id="cheer-total">—</b></span>
+      </div>
+    </div>
+
+    <div class="card" style="padding:26px;margin-top:16px">
+      <h2 style="font-size:1.5rem;margin-bottom:6px">피아노 음 맞히기 (청음 게임)</h2>
+      <p style="display:flex;align-items:center;gap:8px;color:var(--sub);margin-bottom:14px">
+        <span style="width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block"></span>
+        v1 완성 · 쉬움/어려움 2단계
+      </p>
+      <p style="color:var(--text);margin-bottom:16px;line-height:1.7">
+        <b>왜 만들었나:</b> 피아노 치는 취미를 '듣고 음을 알아맞히는' 연습으로 바꿔 보고 싶었습니다.
+        소리를 들려주고 같은 음의 건반을 누르게 하는 청음 게임으로, 한 판은 10문제이고 맞힌 개수가 점수가 됩니다.
+        흰 건반만 쓰는 <b>쉬움</b>과 검은 건반까지 포함하는 <b>어려움</b> 두 단계가 있고, 최고 기록은 브라우저에 저장됩니다.
+      </p>
+
+      <div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:14px">
+        <b style="color:var(--accent)">조작 방법</b>
+        <ul style="list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:8px;font-size:.95rem">
+          <li>💻 <b>PC</b>: 흰 건반 <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd>, 검은 건반 <kbd>W</kbd> <kbd>E</kbd> <kbd>T</kbd> <kbd>Y</kbd> <kbd>U</kbd>, 다시 듣기 <kbd>Space</kbd></li>
+          <li>📱 <b>모바일</b>: 화면 아래 건반을 터치</li>
+          <li>🏁 <b>규칙</b>: 소리를 듣고 같은 음의 건반을 누르면 정답, 10문제 중 맞힌 개수가 점수입니다.</li>
+        </ul>
+      </div>
+
+      <div style="background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:18px;font-size:.95rem">
+        <b style="color:var(--accent)">배운 점</b> 음원 파일 없이 Web Audio 오실레이터로 음 높이(주파수)를 직접 계산해 소리를 내고, 반음까지 포함한 한 옥타브를 흰 건반·검은 건반 위치에 맞춰 화면에 배치하는 법을 익혔습니다.
+      </div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <a href="/ear.html" class="btn primary" style="text-decoration:none">🎧 게임 해 보기</a>
+        <a href="https://github.com/junseo73429/junseo73429.github.io/blob/main/ear.html" target="_blank" rel="noopener" class="btn ghost" style="text-decoration:none">코드 보기 (GitHub)</a>
       </div>
     </div>
   </section>
