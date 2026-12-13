@@ -14,35 +14,57 @@ const ALLOWED_ITEMS = ["piano-game", "ear-game"];
 const PAGE = 1000;
 const SCAN_CAP = 100000;
 
+// 이 백엔드를 호출해도 되는 출처(도메인) 목록
+const ALLOWED_ORIGINS = [
+  "https://junseo73429.github.io",
+  "https://symphonious-taffy-8d064a.netlify.app",
+];
+function corsHeaders(event) {
+  const origin = (event.headers && (event.headers.origin || event.headers.Origin)) || "";
+  const allow = ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0];
+  return {
+    "Access-Control-Allow-Origin": allow,
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Vary": "Origin",
+  };
+}
+
 exports.handler = async (event) => {
+  const CORS = corsHeaders(event);
+  // 브라우저의 사전 요청(preflight) 처리
+  if (event.httpMethod === "OPTIONS") {
+    return { statusCode: 204, headers: CORS, body: "" };
+  }
+
   const SUPABASE_URL = process.env.SUPABASE_URL;
   const SERVICE_ROLE = process.env.SUPABASE_SERVICE_ROLE;
   if (!SUPABASE_URL || !SERVICE_ROLE) {
-    return json(500, { error: "Server not configured" });
+    return json(500, { error: "Server not configured" }, CORS);
   }
 
   if (event.httpMethod === "GET") {
-    return getCounts(SUPABASE_URL, SERVICE_ROLE);
+    return getCounts(SUPABASE_URL, SERVICE_ROLE, CORS);
   }
   if (event.httpMethod === "POST") {
-    return addCheer(event, SUPABASE_URL, SERVICE_ROLE);
+    return addCheer(event, SUPABASE_URL, SERVICE_ROLE, CORS);
   }
-  return json(405, { error: "Method Not Allowed" });
+  return json(405, { error: "Method Not Allowed" }, CORS);
 };
 
 // 응원 1건 저장
-async function addCheer(event, SUPABASE_URL, SERVICE_ROLE) {
+async function addCheer(event, SUPABASE_URL, SERVICE_ROLE, CORS) {
   let body;
   try {
     body = JSON.parse(event.body || "{}");
   } catch {
-    return json(400, { error: "요청 형식이 올바르지 않습니다." });
+    return json(400, { error: "요청 형식이 올바르지 않습니다." }, CORS);
   }
 
   const itemId = typeof body.item_id === "string" ? body.item_id.trim() : "";
-  if (!itemId) return json(400, { error: "작품 번호가 없습니다." });
+  if (!itemId) return json(400, { error: "작품 번호가 없습니다." }, CORS);
   if (!ALLOWED_ITEMS.includes(itemId)) {
-    return json(400, { error: "존재하지 않는 작품입니다." });
+    return json(400, { error: "존재하지 않는 작품입니다." }, CORS);
   }
 
   try {
@@ -58,17 +80,17 @@ async function addCheer(event, SUPABASE_URL, SERVICE_ROLE) {
     });
     if (!res.ok) {
       const detail = await res.text();
-      return json(500, { error: "저장 실패", detail });
+      return json(500, { error: "저장 실패", detail }, CORS);
     }
     // 저장 성공 후 최신 집계를 함께 반환
-    return getCounts(SUPABASE_URL, SERVICE_ROLE);
+    return getCounts(SUPABASE_URL, SERVICE_ROLE, CORS);
   } catch {
-    return json(502, { error: "데이터베이스에 연결할 수 없습니다." });
+    return json(502, { error: "데이터베이스에 연결할 수 없습니다." }, CORS);
   }
 }
 
 // 작품별 누적 횟수 집계 (페이지네이션으로 누락 방지)
-async function getCounts(SUPABASE_URL, SERVICE_ROLE) {
+async function getCounts(SUPABASE_URL, SERVICE_ROLE, CORS) {
   try {
     const counts = {};
     ALLOWED_ITEMS.forEach((id) => { counts[id] = 0; });
@@ -89,7 +111,7 @@ async function getCounts(SUPABASE_URL, SERVICE_ROLE) {
       );
       if (!res.ok) {
         const detail = await res.text();
-        return json(500, { error: "집계 조회 실패", detail });
+        return json(500, { error: "집계 조회 실패", detail }, CORS);
       }
       const rows = await res.json();
       rows.forEach((r) => {
@@ -99,16 +121,16 @@ async function getCounts(SUPABASE_URL, SERVICE_ROLE) {
       from += PAGE;
     }
 
-    return json(200, { ok: true, counts });
+    return json(200, { ok: true, counts }, CORS);
   } catch {
-    return json(502, { error: "데이터베이스에 연결할 수 없습니다." });
+    return json(502, { error: "데이터베이스에 연결할 수 없습니다." }, CORS);
   }
 }
 
-function json(statusCode, obj) {
+function json(statusCode, obj, CORS) {
   return {
     statusCode,
-    headers: { "Content-Type": "application/json" },
+    headers: { "Content-Type": "application/json", ...(CORS || {}) },
     body: JSON.stringify(obj),
   };
 }

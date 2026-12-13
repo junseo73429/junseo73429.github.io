@@ -410,6 +410,12 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
 <footer>© 2026 박준서 · 국민대학교 경영정보학부</footer>
 
 <script>
+// 백엔드(Netlify Functions) 주소.
+// GitHub Pages(junseo73429.github.io)에는 서버 함수가 없으므로, 그곳에서 열리면
+// Netlify 백엔드 절대주소로 호출한다. Netlify/로컬에서는 상대경로를 그대로 쓴다.
+window.API_BASE = (location.hostname.endsWith("github.io"))
+  ? "https://symphonious-taffy-8d064a.netlify.app"
+  : "";
 (function(){
   const totalEl = document.getElementById("cheer-total");
   const statEl = document.getElementById("stat-cheers");
@@ -445,7 +451,7 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
 
   async function load(){
     try{
-      const res = await fetch("/api/cheer");
+      const res = await fetch(window.API_BASE + "/api/cheer");
       const data = await res.json().catch(function(){return {};});
       if(!res.ok || !data.ok){ setStatus(null, "#ff6b6b", "집계를 불러오지 못했습니다: " + (data.error||res.status)); return; }
       render(data.counts); clearAllStatus();
@@ -455,7 +461,7 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
   async function cheer(itemId, btn){
     btn.disabled = true; setStatus(itemId, "#c7922b", "응원을 저장하는 중…");
     try{
-      const res = await fetch("/api/cheer", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ item_id: itemId }) });
+      const res = await fetch(window.API_BASE + "/api/cheer", { method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({ item_id: itemId }) });
       const data = await res.json().catch(function(){return {};});
       if(!res.ok || !data.ok){ setStatus(itemId, "#ff6b6b", "저장 실패: " + (data.error||res.status)); return; }
       render(data.counts); setStatus(itemId, "#2e9e63", "응원이 저장되었습니다. 감사합니다!");
@@ -517,7 +523,7 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
   async function loadGb(){
     setStatus("var(--sub)", "불러오는 중…");
     try{
-      const res = await fetch("/api/guestbook");
+      const res = await fetch(window.API_BASE + "/api/guestbook");
       const data = await res.json().catch(function(){return {};});
       if(!res.ok || !data.ok){ setStatus("#d14343", "불러오지 못했습니다: " + (data.error||res.status)); return; }
       render(data.entries); setStatus("", "");
@@ -531,7 +537,7 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
     if(message.length < 1 || message.length > 100){ setStatus("#d14343", "메시지는 1~100자여야 합니다."); return; }
     btn.disabled = true; setStatus("#c7922b", "등록 중…");
     try{
-      const res = await fetch("/api/guestbook", {
+      const res = await fetch(window.API_BASE + "/api/guestbook", {
         method:"POST", headers:{"Content-Type":"application/json"},
         body: JSON.stringify({ nickname: nickname, message: message })
       });
