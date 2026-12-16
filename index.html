@@ -14,20 +14,24 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="박준서 | 경영정보 · 데이터 포트폴리오">
 <meta name="twitter:description" content="데이터를 근거로 의사결정을 돕는 데이터 분석 전문가를 지향합니다. 소개·학업·역량·작품을 한눈에.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Anton&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#fef9f6;        /* 따뜻하고 밝은 배경 */
-  --bg2:#fff4ef;
+  --bg:#ffffff;        /* 흰 배경 (미니멀) */
+  --bg2:#ffffff;
   --card:#ffffff;
-  --text:#2a2f45;
-  --sub:#6b7391;
-  --accent:#ff7a59;    /* 산호빛 포인트 */
-  --accent2:#ffb347;   /* 밝은 주황-노랑 */
-  --line:#f0e6df;
-  --track:#f3ece6;
+  --text:#111111;
+  --sub:#6b6b6b;
+  --accent:#111111;    /* 흑백: 포인트도 검정 */
+  --accent2:#111111;
+  --line:#e6e6e6;
+  --track:#eeeeee;
+  --display:"Anton","Archivo Black",sans-serif; /* 굵은 영문 제목 */
 }
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:linear-gradient(180deg,var(--bg2),var(--bg) 320px);color:var(--text);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7}
+body{background:var(--bg);color:var(--text);font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.7}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 
@@ -41,9 +45,9 @@ nav .links a:hover{color:var(--accent);text-decoration:none}
 
 /* HERO */
 .hero{display:grid;grid-template-columns:1.3fr 1.1fr;gap:40px;align-items:center;padding:80px 0 56px}
-.hero .tag{display:inline-block;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-radius:999px;padding:5px 16px;font-size:.82rem;font-weight:600}
+.hero .tag{display:inline-block;background:transparent;color:var(--sub);border:1px solid var(--line);border-radius:0;padding:5px 14px;font-size:.78rem;font-weight:600;letter-spacing:1px;text-transform:uppercase}
 .hero h1{font-size:clamp(2.4rem,5vw,3.6rem);margin:18px 0 14px;line-height:1.15;letter-spacing:-1px}
-.hero h1.name{font-size:clamp(3.6rem,9vw,6.5rem);font-weight:800}
+.hero h1.name{font-size:clamp(3.6rem,9vw,6.5rem);font-weight:900;letter-spacing:-2px;color:#111}
 .hero h1.name .caret{display:inline-block;width:3px;height:0.95em;margin-left:6px;background:var(--accent2,#8b6cff);vertical-align:-0.12em;animation:caretBlink 1s step-end infinite}
 @keyframes caretBlink{0%,100%{opacity:1}50%{opacity:0}}
 .hero .lead{color:var(--sub);font-size:1.12rem;max-width:520px}
@@ -61,9 +65,10 @@ nav .links a:hover{color:var(--accent);text-decoration:none}
 
 section{margin-top:115px;padding-top:115px;border-top:1px solid var(--line);scroll-margin-top:80px}
 section:first-of-type{border-top:none;padding-top:0}
-.sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:22px}
-.sec-head h2{font-size:1.5rem;letter-spacing:-.5px}
-.sec-head .en{color:var(--sub);font-size:.85rem;text-transform:uppercase;letter-spacing:2px}
+.sec-head{display:flex;align-items:center;gap:16px;margin-bottom:30px}
+.sec-head .en{order:1;font-family:var(--display);color:#111;font-size:clamp(1.6rem,4vw,2.4rem);text-transform:uppercase;letter-spacing:1px;font-weight:400;line-height:1}
+.sec-head h2{order:2;color:var(--sub);font-size:.95rem;font-weight:600;letter-spacing:-.3px}
+.sec-head::after{content:"";order:3;flex:1;height:1px;background:var(--line)}
 
 .grid{display:grid;gap:16px}
 .grid.c2{grid-template-columns:1fr 1fr}
