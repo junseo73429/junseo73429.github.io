@@ -43,6 +43,9 @@ nav .links a:hover{color:var(--accent);text-decoration:none}
 .hero{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding:80px 0 56px}
 .hero .tag{display:inline-block;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;border-radius:999px;padding:5px 16px;font-size:.82rem;font-weight:600}
 .hero h1{font-size:clamp(2.4rem,5vw,3.6rem);margin:18px 0 14px;line-height:1.15;letter-spacing:-1px}
+.hero h1.name{font-size:clamp(3rem,7vw,5rem);font-weight:800}
+.hero h1.name .caret{display:inline-block;width:3px;height:0.95em;margin-left:6px;background:var(--accent2,#8b6cff);vertical-align:-0.12em;animation:caretBlink 1s step-end infinite}
+@keyframes caretBlink{0%,100%{opacity:1}50%{opacity:0}}
 .hero .lead{color:var(--sub);font-size:1.12rem;max-width:520px}
 .hero .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
 .btn{padding:11px 22px;border-radius:10px;font-weight:600;font-size:.95rem;border:1px solid var(--line);cursor:pointer;display:inline-block}
@@ -128,8 +131,8 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
   <div class="hero">
     <div>
       <span class="tag">국민대학교 · 경영정보학부 1학년</span>
-      <h1>배운 것을 직접<br>만들어 보는 박준서</h1>
-      <p class="lead">경영정보학부에서 경영과 IT를 함께 배웁니다. 이 페이지의 <b>응원 보드</b>처럼, 수업에서 배운 개념을 실제로 동작하는 웹 서비스(Netlify · Supabase)로 만들어 봅니다.</p>
+      <h1 class="name"><span id="typed"></span><span class="caret" aria-hidden="true"></span></h1>
+      <p class="lead">배운 것을 직접 만들어 보는 학생</p>
       <div class="cta">
         <a class="btn primary" href="#cheer">작품 응원하기</a>
         <a class="btn ghost" href="https://github.com/junseo73429" target="_blank" rel="noopener">GitHub 보기</a>
@@ -409,6 +412,26 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
 
 <footer>© 2026 박준서 · 국민대학교 경영정보학부</footer>
 
+<script>
+// 이름 타이핑 애니메이션
+(function(){
+  var el = document.getElementById("typed");
+  if(!el) return;
+  var text = "박준서";
+  var i = 0;
+  // 접근성·모션 최소화 설정이면 바로 전체 표시
+  if(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    el.textContent = text; return;
+  }
+  (function type(){
+    if(i <= text.length){
+      el.textContent = text.slice(0, i);
+      i++;
+      setTimeout(type, 180);
+    }
+  })();
+})();
+</script>
 <script>
 // 백엔드(Netlify Functions) 주소.
 // GitHub Pages(junseo73429.github.io)에는 서버 함수가 없으므로, 그곳에서 열리면
