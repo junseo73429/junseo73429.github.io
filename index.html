@@ -47,7 +47,18 @@ nav .links a:hover{color:var(--accent);text-decoration:none}
 .hero{display:grid;grid-template-columns:1.3fr 1.1fr;gap:40px;align-items:center;padding:80px 0 56px}
 .hero .tag{display:inline-block;background:transparent;color:var(--sub);border:1px solid var(--line);border-radius:0;padding:5px 14px;font-size:.78rem;font-weight:600;letter-spacing:1px;text-transform:uppercase}
 .hero h1{font-size:clamp(2.4rem,5vw,3.6rem);margin:18px 0 14px;line-height:1.15;letter-spacing:-1px}
-.hero h1.name{font-size:clamp(3.6rem,9vw,6.5rem);font-weight:900;letter-spacing:-2px;color:#111}
+.hero h1.name{font-size:clamp(3.6rem,9vw,6.5rem);font-weight:900;letter-spacing:-2px;color:#111;margin-bottom:0}
+.hero .portfolio-word{
+  font-family:var(--display);
+  font-size:clamp(3.4rem,12vw,9rem);
+  line-height:.9;
+  letter-spacing:2px;
+  margin:-6px 0 20px;
+  color:transparent;
+  -webkit-text-stroke:2px #111;
+  text-stroke:2px #111;
+  user-select:none;
+}
 .hero h1.name .caret{display:inline-block;width:3px;height:0.95em;margin-left:6px;background:var(--accent2,#8b6cff);vertical-align:-0.12em;animation:caretBlink 1s step-end infinite}
 @keyframes caretBlink{0%,100%{opacity:1}50%{opacity:0}}
 .hero .lead{color:var(--sub);font-size:1.12rem;max-width:520px}
@@ -138,6 +149,7 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
     <div>
       <span class="tag">국민대학교 · 경영정보학부 1학년</span>
       <h1 class="name"><span id="typed"></span><span class="caret" aria-hidden="true"></span></h1>
+      <div class="portfolio-word" aria-hidden="true">PORTFOLIO</div>
       <p class="lead">경영과 IT, 그 사이를 데이터로 잇습니다. 배운 것은 직접 만들어 보며 확인합니다.</p>
       <div class="cta">
         <a class="btn primary" href="#cheer">작품 응원하기</a>
