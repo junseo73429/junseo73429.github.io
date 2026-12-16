@@ -24,8 +24,9 @@
   --card:#ffffff;
   --text:#111111;
   --sub:#6b6b6b;
-  --accent:#111111;    /* 흑백: 포인트도 검정 */
-  --accent2:#111111;
+  --accent:#d62222;    /* 빨강 포인트 */
+  --accent2:#d62222;
+  --point:#d62222;
   --line:#e6e6e6;
   --track:#eeeeee;
   --display:"Anton","Archivo Black",sans-serif; /* 굵은 영문 제목 */
@@ -45,7 +46,7 @@ nav .links a:hover{color:var(--accent);text-decoration:none}
 
 /* HERO */
 .hero{display:grid;grid-template-columns:1.3fr 1.1fr;gap:40px;align-items:center;padding:80px 0 56px}
-.hero .tag{display:inline-block;background:transparent;color:var(--sub);border:1px solid var(--line);border-radius:0;padding:5px 14px;font-size:.78rem;font-weight:600;letter-spacing:1px;text-transform:uppercase}
+.hero .tag{display:inline-block;background:transparent;color:var(--point);border:1px solid var(--point);border-radius:0;padding:5px 14px;font-size:.78rem;font-weight:700;letter-spacing:1px;text-transform:uppercase}
 .hero h1{font-size:clamp(2.4rem,5vw,3.6rem);margin:18px 0 14px;line-height:1.15;letter-spacing:-1px}
 .hero h1.name{font-size:clamp(3.6rem,9vw,6.5rem);font-weight:900;letter-spacing:-2px;color:#111;margin-bottom:0}
 .hero .portfolio-word{
@@ -76,7 +77,7 @@ nav .links a:hover{color:var(--accent);text-decoration:none}
 section{margin-top:115px;padding-top:115px;border-top:1px solid var(--line);scroll-margin-top:80px}
 section:first-of-type{border-top:none;padding-top:0}
 .sec-head{display:flex;align-items:center;gap:16px;margin-bottom:30px}
-.sec-head .en{order:1;font-family:var(--display);color:#111;font-size:clamp(1.6rem,4vw,2.4rem);text-transform:uppercase;letter-spacing:1px;font-weight:400;line-height:1}
+.sec-head .en{order:1;font-family:var(--display);color:var(--point);font-size:clamp(1.6rem,4vw,2.4rem);text-transform:uppercase;letter-spacing:1px;font-weight:400;line-height:1}
 .sec-head h2{order:2;color:var(--sub);font-size:.95rem;font-weight:600;letter-spacing:-.3px}
 .sec-head::after{content:"";order:3;flex:1;height:1px;background:var(--line)}
 
@@ -85,7 +86,7 @@ section:first-of-type{border-top:none;padding-top:0}
 .grid.c3{grid-template-columns:repeat(3,1fr)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;transition:transform .15s,box-shadow .15s}
 .card:hover{transform:translateY(-3px);box-shadow:0 14px 34px -22px var(--accent)}
-.card h3{font-size:1.1rem;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+.card h3{font-size:1.1rem;margin-bottom:8px;display:flex;align-items:center;gap:8px;color:var(--point)}
 .card p{color:var(--sub);font-size:.95rem}
 .card ul{color:var(--sub);font-size:.92rem;margin-top:10px;padding-left:18px}
 .card ul li{margin:4px 0}
