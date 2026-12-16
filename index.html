@@ -428,6 +428,9 @@ footer{border-top:1px solid var(--line);text-align:center;color:var(--sub);font-
       el.textContent = text.slice(0, i);
       i++;
       setTimeout(type, 180);
+    } else {
+      var caret = document.querySelector(".hero h1.name .caret");
+      if(caret) caret.style.display = "none"; // 타이핑 끝나면 커서 숨김
     }
   })();
 })();
